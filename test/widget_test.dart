@@ -49,11 +49,11 @@ void main() {
       });
       await tester.pumpWidget(MaterialApp(home: MissionPage(now: () => now)));
       await tester.pumpAndSettle();
-      expect(find.text('1/16 完成'), findsOneWidget);
+      expect(find.text('1/17 完成'), findsOneWidget);
       now = DateTime.utc(2026, 10, 16, 16);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(find.text('0/16 完成'), findsOneWidget);
+      expect(find.text('0/17 完成'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('sevenDayGems'))).data,
         '275 钻石',
@@ -66,7 +66,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(MaterialApp(home: MissionPage(now: () => now)));
       await tester.pumpAndSettle();
-      expect(find.text('0/16 完成'), findsOneWidget);
+      expect(find.text('0/17 完成'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const Key('sevenDayGems'))).data,
         '275 钻石',
@@ -93,7 +93,7 @@ void main() {
       MaterialApp(home: MissionPage(now: () => DateTime.utc(2026, 10, 16, 16))),
     );
     await tester.pumpAndSettle();
-    expect(find.text('0/16 完成'), findsOneWidget);
+    expect(find.text('0/17 完成'), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const Key('sevenDayGems'))).data,
       '60 钻石',
@@ -133,7 +133,7 @@ void main() {
         tester.widget<Text>(find.byKey(const Key('sevenDayGems'))).data,
         '50 钻石',
       );
-      expect(find.text('0/16 完成'), findsOneWidget);
+      expect(find.text('0/17 完成'), findsOneWidget);
       final prefs = await SharedPreferences.getInstance();
       final saved = jsonDecode(prefs.getString('checklist_v1')!) as Map;
       expect((saved['history'] as Map).containsKey(expired), false);
@@ -247,7 +247,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const MyApp());
     await tester.pumpAndSettle();
-    expect(find.text('0/16 完成'), findsOneWidget);
+    expect(find.text('0/17 完成'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('0:1')),
       100,
